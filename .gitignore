@@ -1,0 +1,53 @@
+# Wolfram Language / Mathematica
+*.nb
+*.m
+*.wlx
+*.cdf
+*.mx
+*.wdx
+*.wxf
+
+# Generated files
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.eps
+*.ps
+
+# Wolfram System Files
+.WolframLanguageCache
+Paclet/
+$Recycle.Bin/
+
+# OS files
+.DS_Store
+Thumbs.db
+.directory
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python virtual environments and cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Node modules
+node_modules/
+npm-debug.log
+
+# Build/temp directories
+build/
+dist/
+*.egg-info/
+.eggs/
