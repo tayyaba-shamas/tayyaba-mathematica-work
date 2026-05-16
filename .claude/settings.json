@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/tayya/.claude/**)",
+      "PowerShell(.claude/agents/**)",
+      "Bash(mkdir -p \"C:\\\\TayyabMainWork\\\\.vscode\")",
+      "Read(//c/Users/tayya/AppData/Roaming/Code/User/**)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\tayya\\.claude",
+      "C:\\TayyabMainWork",
+      "C:\\Users\\tayya\\AppData\\Roaming\\Code\\User"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
-(* 30-Second Mathematical Teaser - Rotating Parametric Klein Bottle *)
-(* 16:9 layout, exportable to video *)
+ (* 30-Second Mathematical Teaser - Rotating Parametric Klein Bottle *)
+(* 16:9 layout, ffmpeg video encoding *)
 
 (* Create 30-second animation at 30 fps = 900 frames *)
 frames = Table[
@@ -56,16 +56,40 @@ frames = Table[
   {t, 0, 29, 29/30}
 ];
 
-(* Export to video: 30 frames/second for 30 seconds *)
-Export[
-  "teaser1.mp4",
-  frames,
-  "VideoEncoding" -> "H.264",
-  "FrameRate" -> 30,
-  "CompressionLevel" -> 0.8
-]
+(* Export frames as numbered PNGs into a temp directory *)
+frameDir = FileNameJoin[{$TemporaryDirectory, "teaser1_frames"}];
+If[DirectoryQ[frameDir], DeleteDirectory[frameDir, DeleteContents -> True]];
+CreateDirectory[frameDir];
 
-(* Alternative: Export as animated GIF (smaller file) *)
-(* Export["teaser1.gif", frames, "DisplayDurations" -> 1/30] *)
+WriteString[$Output, "Exporting " <> ToString[Length[frames]] <> " frames to " <> frameDir <> " ...\n"];
+Do[
+  Export[
+    FileNameJoin[{frameDir, "frame_" <> IntegerString[i - 1, 10, 5] <> ".png"}],
+    frames[[i]]
+  ],
+  {i, 1, Length[frames]}
+];
+WriteString[$Output, "Frames written.\n"];
 
-Print["✓ Exported 30-second teaser to teaser1.mp4 (1920x1080, 16:9)"]
+(* Encode with ffmpeg *)
+outFile = FileNameJoin[{DirectoryName[$InputFileName], "teaser1.mp4"}];
+result = RunProcess[{
+  "ffmpeg",
+  "-y",
+  "-framerate", "30",
+  "-i", FileNameJoin[{frameDir, "frame_%05d.png"}],
+  "-c:v", "libx264",
+  "-pix_fmt", "yuv420p",
+  "-crf", "18",
+  "-movflags", "+faststart",
+  outFile
+}];
+
+(* Clean up temp frames *)
+DeleteDirectory[frameDir, DeleteContents -> True];
+
+message = If[result["ExitCode"] === 0,
+  "\[Checkmark] Exported 30-second teaser to teaser1.mp4 (1920x1080, 16:9) via ffmpeg",
+  "\[Times] ffmpeg failed (exit " <> ToString[result["ExitCode"]] <> "):\n" <> result["StandardError"]
+];
+WriteString[$Output, message <> "\n"]

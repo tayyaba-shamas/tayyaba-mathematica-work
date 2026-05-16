@@ -46,6 +46,33 @@ ENV/
 node_modules/
 npm-debug.log
 
+# LaTeX auxiliary/build files
+*.aux
+*.log
+*.synctex.gz
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+*.glg
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+pdflatex_*.txt
+ver.txt
+ver_err.txt
+
 # Build/temp directories
 build/
 dist/
