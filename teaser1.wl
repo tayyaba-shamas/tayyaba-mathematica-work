@@ -40,10 +40,7 @@ frames = Table[
     ViewVertical -> {0, 0, 1},
     PlotRange -> {{-3.5, 3.5}, {-3.5, 3.5}, {-1, 5}},
     ImageSize -> {1920, 1080},
-    Background -> GradientFilter[
-      Graphics[Rectangle[]],
-      {{RGBColor[0.05, 0.05, 0.1], RGBColor[0.1, 0.05, 0.15]}}
-    ],
+    Background -> Blend[{RGBColor[0.05, 0.05, 0.1], RGBColor[0.1, 0.05, 0.15]}],
     Lighting -> {
       {"Ambient", GrayLevel[0.4]},
       {"Directional", White, {1, 1, 1}},
@@ -74,7 +71,7 @@ WriteString[$Output, "Frames written.\n"];
 (* Encode with ffmpeg *)
 outFile = FileNameJoin[{DirectoryName[$InputFileName], "teaser1.mp4"}];
 result = RunProcess[{
-  "ffmpeg",
+  "C:\\Users\\tayya\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.exe",
   "-y",
   "-framerate", "30",
   "-i", FileNameJoin[{frameDir, "frame_%05d.png"}],
